@@ -6,16 +6,21 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.WindowConstants;
+import javax.swing.table.DefaultTableModel;
 
 public class FrmDevuelta extends JFrame {
 
     // Variables globales o vbles de clase
     private int[] denominaciones = new int[] { 100000, 50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50 };
     private int[] existencias = new int[denominaciones.length];
+    private String[] encabezados = new String[] {"Cantidad", "Presentacion", "Denominacion"};
     private JComboBox cmbDenominacion;
     private JTextField txtExistencia;
+    private JTextField txtDevuelta;
 
     // metodo constructor
     public FrmDevuelta() {
@@ -26,11 +31,11 @@ public class FrmDevuelta extends JFrame {
         setLayout(null); // anula diseño predeterminado
 
         JLabel lblDenominacion = new JLabel("Denominacion"); // Declarar
-        lblDenominacion.setBounds(100, 10, 100, 25); // Ubicar
+        lblDenominacion.setBounds(130, 10, 100, 25); // Ubicar
         getContentPane().add(lblDenominacion); // Agregar al frame
 
         cmbDenominacion = new JComboBox(); // Declarar
-        cmbDenominacion.setBounds(200, 10, 100, 25); // Ubicar
+        cmbDenominacion.setBounds(220, 10, 100, 25); // Ubicar
         getContentPane().add(cmbDenominacion); // Agregar al panel
 
         // Pasar las denominaciones de enteros a string, casi todo lo que aparece en la
@@ -44,12 +49,12 @@ public class FrmDevuelta extends JFrame {
         cmbDenominacion.setModel(new DefaultComboBoxModel(strDenominaciones));
 
         JButton btnActualizarExistencia = new JButton("Actualizar Existencia");
-        btnActualizarExistencia.setBounds(10, 40, 180, 25);
+        btnActualizarExistencia.setBounds(30, 40, 180, 25);
         getContentPane().add(btnActualizarExistencia);
 
         // Caja de texto del boton
         txtExistencia = new JTextField();
-        txtExistencia.setBounds(200, 40, 100, 25);
+        txtExistencia.setBounds(220, 40, 100, 25);
         getContentPane().add(txtExistencia);
 
 
@@ -74,6 +79,26 @@ public class FrmDevuelta extends JFrame {
             }
 
         });
+
+        JLabel lblDevuelta = new JLabel("Valor de devolver: "); // Declarar
+        lblDevuelta.setBounds(107, 70, 150, 25); // Ubicar
+        getContentPane().add(lblDevuelta); // Agregar al frame
+
+        txtDevuelta = new JTextField();
+        txtDevuelta.setBounds(220, 70, 100, 25);
+        getContentPane().add(txtDevuelta);
+
+        JButton btnDevuelta = new JButton("Calcular devuelta");
+        btnDevuelta.setBounds(30, 130, 150, 25);
+        getContentPane().add(btnDevuelta);
+
+        JTable tblDevuelta = new JTable();
+        JScrollPane spDevuelta = new JScrollPane(tblDevuelta);
+        spDevuelta.setBounds(30, 160, 430, 180);
+        getContentPane().add(spDevuelta);
+
+        DefaultTableModel dtmDevuelta = new DefaultTableModel(null, encabezados);
+        tblDevuelta.setModel(dtmDevuelta);
 
     }
 
