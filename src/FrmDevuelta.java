@@ -6,6 +6,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -21,6 +22,7 @@ public class FrmDevuelta extends JFrame {
     private JComboBox cmbDenominacion;
     private JTextField txtExistencia;
     private JTextField txtDevuelta;
+    private JTable tblDevuelta;
 
     // metodo constructor
     public FrmDevuelta() {
@@ -92,13 +94,23 @@ public class FrmDevuelta extends JFrame {
         btnDevuelta.setBounds(30, 130, 150, 25);
         getContentPane().add(btnDevuelta);
 
-        JTable tblDevuelta = new JTable();
+        tblDevuelta = new JTable();
         JScrollPane spDevuelta = new JScrollPane(tblDevuelta);
         spDevuelta.setBounds(30, 160, 430, 180);
         getContentPane().add(spDevuelta);
 
         DefaultTableModel dtmDevuelta = new DefaultTableModel(null, encabezados);
         tblDevuelta.setModel(dtmDevuelta);
+
+        //Evento para el calculo de la devuelta
+        btnDevuelta.addActionListener(new ActionListener() {
+
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                calcularDevuelta();
+            }
+            
+        });
 
     }
 
@@ -112,4 +124,46 @@ public class FrmDevuelta extends JFrame {
         existencias[cmbDenominacion.getSelectedIndex()] = Integer.parseInt(txtExistencia.getText());
     }
 
+    private void calcularDevuelta(){
+        int valorDevuelta = Integer.parseInt(txtDevuelta.getText());
+
+        int[] devuelta = new int[denominaciones.length];
+
+        int i=0;
+        while (valorDevuelta > 0 && i < denominaciones.length){
+            if (valorDevuelta >= denominaciones[i]){
+                int cantidadNecesaria = (valorDevuelta - valorDevuelta % denominaciones[i]) / denominaciones[i];
+                devuelta[i] = cantidadNecesaria <= existencias[i] ? cantidadNecesaria : existencias[i]; //Condicional en una sola linea
+
+                valorDevuelta -= devuelta[i]*denominaciones[i]; // Esto es lo mismo que valorDevelta = valorDevuelta - devuelta[i]*denominaciones[i]
+                
+                
+            }
+            i++;
+        }
+        int totalFilas = 0;
+        for (i = 0; i < devuelta.length; i++){
+            if (devuelta[i] >0)
+                totalFilas++;
+        }
+
+        String[][] resultado = new String[totalFilas][encabezados.length];
+        int fila=0;
+        for (i = 0; i < devuelta.length; i++){
+            if (devuelta[i] >0){
+                resultado[fila][0] = String.valueOf(devuelta[i]);
+                resultado[fila][1] = denominaciones[i] > 1000 ? "billete" : "moneda";
+                resultado[fila][2] = String.valueOf(denominaciones[i]);
+                fila++;
+            }
+        }
+
+        DefaultTableModel dtmDevuelta = new DefaultTableModel(resultado, encabezados);
+        tblDevuelta.setModel(dtmDevuelta);
+
+        if (valorDevuelta > 0) {
+            JOptionPane.showMessageDialog(null, "Queda pendiente $ " + valorDevuelta);
+        }
+
+    }
 }
